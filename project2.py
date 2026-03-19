@@ -15,12 +15,9 @@ class SignalGUI(QWidget):
         # Dikey düzen
         layout = QVBoxLayout()
 
-        # 1. Soru
-        # 1. Soru
-        # 1. Soru
 
         self.inputs = []
-        # 3 adet sinyal için genlik, frekans ve faz bilgilerini kullanıcıdan alıyoruz
+        # 3 adet sinyal için genlik, frekans ve faz bilgilerini kullanıcıdan alınır
         for i in range(1, 4):
             layout.addWidget(QLabel(f"{i}. Sinyal için Genlik, Frekans ve Faz:"))
             amp = QLineEdit(); amp.setPlaceholderText("Genlik")
@@ -31,14 +28,11 @@ class SignalGUI(QWidget):
             layout.addWidget(phase)
             self.inputs.append((amp, freq, phase))
 
-        # Sinüs ve kosinüs sinyalleri çizdirme butonu. Buton self.plot_signals ile sinyalleri ciziyor
+        # Sinüs ve kosinüs sinyalleri çizdirme butonu. Buton self.plot_signals ile sinyalleri ciz
         btn = QPushButton("Sinyalleri Çiz")
         btn.clicked.connect(self.plot_signals)
         layout.addWidget(btn)
 
-        #2. Soru
-        #2. Soru
-        #2. Soru
 
         # Fourier serisi girişleri
         layout.addWidget(QLabel("Fourier Serisi Girdileri:"))
@@ -72,12 +66,12 @@ class SignalGUI(QWidget):
 
         self.setLayout(layout)
 
-    #2.Soru icin girislerin islenmesi
+    #Girislerin islenmesi
     def plot_fourier(self):
 
         T = float(self.T_input.text())
         t = np.linspace(0, 5 * T, 5000)
-        #daha uzun x araligi icin 5 i buyut
+        #daha uzun x araligi icin 5 i buyutulebilir 
         
         omega0 = float(self.omega0_input.text())
 
@@ -99,7 +93,7 @@ class SignalGUI(QWidget):
         plt.ylabel("Genlik")
         plt.show()
 
-    #2.soru icin sinyal(fourier serisinin hesaplanmasi)
+    #fourier serisinin hesaplanmasi
     def fourier_series_signal(self, t, a0, ak, bk, omega0):
 
         #Fourier serisinin sabit terimi a0
@@ -111,11 +105,11 @@ class SignalGUI(QWidget):
         return signal
 
 
-    #1. soru icin girislerin islenmesi
+    #Girislerin islenmesi
     def plot_signals(self):
 
         t = np.linspace(0, 5, 1000)
-        #daha uzun x araligi icin
+        #daha uzun x araligi icin buyutulebilir 
 
         # Tüm sinyallerin toplamı için başlangıç değeri
         total_signal = np.zeros_like(t)
